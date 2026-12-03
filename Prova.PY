@@ -53,6 +53,14 @@ while ativado :
                 if os.path.getsize == 0:
                     print ("Nenhuma musica cadastrada!")
                 for i in linhas:  
+                    try:
+                        conteudo = i.strip()
+                        if not conteudo:
+                            continue
+                        if ";" not in conteudo:
+                            continue
+                    except:
+                        continue
                     texto = i.strip().split(";") 
                     print(f"Música {n} - Duração: {texto[0]} - Gênero : {texto[1]}")
                     n += 1
@@ -78,7 +86,8 @@ while ativado :
             with open ("musicas.txt", "r") as musicas:
                 linhas = musicas.readlines()
     
-                for i in linhas:  
+                for i in linhas: 
+
                     texto = i.strip().split(";")
                     total += 1 
                     tamanho = int (texto[0])
